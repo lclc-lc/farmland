@@ -273,52 +273,135 @@ a.brand-name h5 {
   background-color: #f8f9fa;
 }
 
-/*overview css*/
-
-.banner-image {
+/* overview heat map */
+.heatmap {
   position: relative;
+  border-radius: 6px;
+  overflow: hidden;
 }
-
-.banner-image a {
+.heatmap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.heatmap svg {
   position: absolute;
-  background-color: #fff;
-  color: #000;
-  padding: 5px 8px;
-  text-decoration: none;
-  font-weight: 600;
-  border-radius: 3px;
-  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.266);
-  transition: all 0.3s ease;
-  font-size: clamp(11px, 2.5vw, 16px);
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
-
-.sand-creek-link {
-  right: 16%;
-  top: 5%;
-  transform: translate(0, 0);
+.hm-field polygon,
+.hm-static polygon {
+  fill: #3fa81c; /* one kelly green for every field, like irrigated crops in summer */
+  fill-opacity: 0.6;
+  stroke: #79fb4d;
+  stroke-width: 4;
+  stroke-linejoin: round;
 }
-
-.lenz-link {
-  left: 56%;
-  top: 43.5%;
+.hm-static polygon {
+  stroke-width: 7;
+}
+.hm-field text,
+.hm-static text {
+  fill: #fff;
+  stroke: rgba(0, 0, 0, 0.65);
+  stroke-width: 4;
+  paint-order: stroke;
+  font-size: 19px;
+  font-weight: 700;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.hm-static text {
+  font-size: var(--hm-text);
+  stroke-width: 7;
+}
+.card-map {
+  display: block;
+}
+.f_p_c .card-map img {
+  height: auto;
+}
+.hm-field:focus {
+  outline: none;
+}
+.hm-field:hover polygon,
+.hm-field:focus-visible polygon,
+.hm-field.is-active polygon {
+  stroke: #fff;
+  stroke-width: 6;
+}
+.hm-label {
+  position: absolute;
   transform: translate(-50%, -50%);
+  background: #fff;
+  color: #000;
+  padding: 5px 10px;
+  font-weight: 600;
+  font-size: clamp(11px, 2.5vw, 16px);
+  border-radius: 3px;
+  white-space: nowrap;
 }
-
-.liston-link {
-  left: 4%;
-  bottom: 9%;
-  transform: translate(0, 0);
+.hm-label:hover {
+  color: var(--blue-color);
 }
+.hm-label-sand { left: 47%; top: 9.5%; }
+.hm-label-lenz { left: 26.2%; top: 49.5%; }
 
-.sand-creek-link:hover,
-.liston-link:hover {
-  color: var();
-  transform: translateY(-3px);
+.hm-tip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 12px));
+  background: #fff;
+  color: #191919;
+  padding: 6px 10px;
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  font-size: 14px;
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
 }
-
-.lenz-link:hover {
-  color: #0000ff;
-  transform: translate(-50%, calc(-50% - 3px));
+.hm-tip.below {
+  transform: translate(-50%, 12px);
+}
+.hm-tip b {
+  display: block;
+  font-size: 16px;
+}
+.hm-table {
+  width: 100%;
+  margin-top: 0;
+  font-size: 15px;
+}
+.hm-table th,
+.hm-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid #e7e7e7;
+}
+.hm-table th:last-child,
+.hm-table td:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.hm-table .hm-farm > * {
+  padding-top: 14px;
+  font-weight: 700;
+}
+.hm-farm a {
+  color: #000;
+  text-decoration: underline;
+}
+.hm-table tr.is-active td {
+  background: #fff3d6;
+}
+.hm-note {
+  margin-top: 12px;
+  font-size: 13px;
+}
+@media (max-width: 575px) {
+  .hm-field text {
+    display: none;
+  }
 }
 
 /*about us css*/
